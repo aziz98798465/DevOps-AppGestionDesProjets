@@ -34,7 +34,8 @@ pipeline {
                     withSonarQubeEnv('SonarQube') {
                         sh '''
                             ./mvnw sonar:sonar \
-                            -Dsonar.projectKey=$SONAR_PROJECT_KEY
+                            -Dsonar.projectKey=$SONAR_PROJECT_KEY \
+                            -Dsonar.token=$SONAR_AUTH_TOKEN
                         '''
                     }
                 }
@@ -51,14 +52,15 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker compose build'
+                sh 'docker compose -p devops-appgestiondesprojets build'
             }
         }
 
         stage('Docker Deploy') {
             steps {
-                sh 'docker compose up -d'
+                sh 'docker compose -p devops-appgestiondesprojets up -d'
             }
         }
     }
 }
+
