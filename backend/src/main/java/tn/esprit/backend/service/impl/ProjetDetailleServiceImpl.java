@@ -1,3 +1,4 @@
+
 package tn.esprit.backend.service.impl;
 
 import lombok.AllArgsConstructor;
@@ -14,8 +15,8 @@ import java.util.List;
 @AllArgsConstructor
 public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
-    ProjetDetailleRepository projetDetailleRepository;
-    ProjetRepository projetRepository;
+    private final ProjetDetailleRepository projetDetailleRepository;
+    private final ProjetRepository projetRepository;
 
     @Override
     public ProjetDetaille addProjetDetaille(ProjetDetaille projetDetaille) {
@@ -49,9 +50,16 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
     @Override
     public ProjetDetaille assignProjetDetailleToProjet(Long projetDetailleId, Long projetId) {
-        ProjetDetaille projetDetaille = projetDetailleRepository.findById(projetDetailleId).orElse(null);
-        Projet projet = projetRepository.findById(projetId).orElse(null);
+        ProjetDetaille projetDetaille = projetDetailleRepository.findById(projetDetailleId)
+                .orElseThrow(() -> new RuntimeException(
+                        "Projet détaillé introuvable : " + projetDetailleId));
+
+        Projet projet = projetRepository.findById(projetId)
+                .orElseThrow(() -> new RuntimeException(
+                        "Projet introuvable : " + projetId));
+
         projetDetaille.setProjet(projet);
         return projetDetailleRepository.save(projetDetaille);
     }
 }
+
